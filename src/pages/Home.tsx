@@ -1,209 +1,198 @@
-import HeroSlider from '../components/HeroSlider';
-import InfiniteMarquee from '../components/InfiniteMarquee';
-import { ShieldAlert, Video, BellRing, Flame, ArrowRight } from 'lucide-react';
 import { motion } from 'framer-motion';
-
-const bentoServices = [
-  {
-    id: 1,
-    title: 'HD Yüksek Çözünürlüklü Kameralar',
-    description: 'Keskin görüntü ve detaylı analiz ile mekanlarınızda kör nokta bırakmıyoruz.',
-    className: 'md:col-span-2 md:row-span-2 bg-gray-900 text-white min-h-[350px] md:min-h-0',
-    hasCameraSimulation: true,
-    icon: <Video size={48} className="text-primary-light/80" />
-  },
-  {
-    id: 2,
-    title: 'Akıllı Yangın Algılama',
-    description: 'En küçük dumanı bile hisseden hassas sensörler.',
-    className: 'md:col-span-1 md:row-span-1 bg-white border border-gray-100/50 shadow-sm min-h-[280px] md:min-h-0',
-    icon: <Flame size={32} className="text-red-500" />
-  },
-  {
-    id: 3,
-    title: 'Gelişmiş Alarm',
-    description: 'Evinizi izinsiz girişlere karşı 7/24 koruyan akıllı alarm sistemleri.',
-    className: 'md:col-span-1 md:row-span-1 bg-gray-50 border border-gray-100 min-h-[280px] md:min-h-0',
-    icon: <BellRing size={32} className="text-secondary-dark" />
-  },
-  {
-    id: 4,
-    title: 'Endüstriyel IP Çözümler',
-    description: 'Büyük fabrikalar ve kompleks tesisler için devasa ağ tabanlı güvenlik donanımları ve yapay zeka analizleri.',
-    className: 'md:col-span-2 md:row-span-1 bg-gradient-to-r from-primary to-primary-dark text-white',
-    icon: <ShieldAlert size={32} className="text-white/80" />
-  }
-];
-
-const CameraSimulation = () => {
-  return (
-    <div className="absolute inset-0 w-full h-full bg-gray-900 overflow-hidden flex items-center justify-center pointer-events-none z-0">
-      {/* CCTV static noise overlay */}
-      <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 mix-blend-overlay"></div>
-      
-      {/* Scanning Line */}
-      <motion.div 
-        animate={{ y: ['-100%', '1000%'] }}
-        transition={{ repeat: Infinity, duration: 3, ease: "linear" }}
-        className="absolute top-0 left-0 w-full h-2 bg-primary/20 shadow-[0_0_20px_rgba(14,165,233,0.5)] z-20"
-      />
-      
-      {/* Grid Pattern */}
-      <div className="absolute inset-0 z-10" style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
-
-      {/* REC Indicator */}
-      <div className="absolute top-8 right-8 flex items-center gap-2 z-20">
-        <motion.div 
-          animate={{ opacity: [1, 0, 1] }} 
-          transition={{ repeat: Infinity, duration: 1.5 }}
-          className="w-3 h-3 rounded-full bg-red-500 shadow-[0_0_10px_rgba(239,68,68,0.8)]"
-        />
-        <span className="text-red-500 font-mono font-bold tracking-widest text-sm">REC</span>
-      </div>
-
-      {/* Camera Focus AI UI UI UI */}
-      <div className="w-[80%] h-[80%] border border-white/5 relative z-20">
-        <div className="absolute top-0 left-0 w-8 h-8 border-t-2 border-l-2 border-primary/40" />
-        <div className="absolute top-0 right-0 w-8 h-8 border-t-2 border-r-2 border-primary/40" />
-        <div className="absolute bottom-0 left-0 w-8 h-8 border-b-2 border-l-2 border-primary/40" />
-        <div className="absolute bottom-0 right-0 w-8 h-8 border-b-2 border-r-2 border-primary/40" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 border border-white/10 rounded-full flex items-center justify-center">
-            <div className="w-1 h-1 bg-primary/50 rounded-full" />
-        </div>
-      </div>
-      
-      {/* Datetime Overlay */}
-      <div className="absolute bottom-8 left-8 text-white/30 font-mono text-xs z-20">
-        CAM-01 | ASEL HQ | LIVE: 1080p
-      </div>
-    </div>
-  )
-}
+import { ArrowRight, Calendar, Award, Globe, Shield } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const Home = () => {
   return (
-    <div className="flex flex-col min-h-screen bg-white">
-      <HeroSlider />
-      <InfiniteMarquee />
-      
-      {/* Premium Bento Grid Services Section */}
-      <section className="py-24 relative overflow-hidden bg-gray-50">
-        {/* Soft neon glow in background */}
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px] -z-0 pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-blue-500/5 rounded-full blur-[100px] -z-0 pointer-events-none" />
-
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
-            <div className="max-w-2xl">
-              <h2 className="flex items-center gap-2 text-sm font-bold text-primary tracking-widest uppercase mb-4">
-                <span className="w-8 h-px bg-primary" /> Çözümlerimiz
-              </h2>
-              <h3 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-secondary-dark leading-tight tracking-tight mt-2 md:mt-0">
-                Her İhtiyaca Yönelik <br className="hidden md:block" /> <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-600">Teknolojik Altyapı</span>
-              </h3>
-            </div>
-            <button className="flex items-center gap-2 group font-semibold text-secondary-dark hover:text-primary transition-colors">
-              Tüm Hizmetleri İncele 
-              <span className="w-10 h-10 rounded-full bg-white border border-gray-200 flex items-center justify-center group-hover:bg-primary group-hover:border-primary group-hover:text-white transition-all transform group-hover:translate-x-2 shadow-sm">
-                <ArrowRight size={18} />
-              </span>
-            </button>
-          </div>
+    <div className="bg-white">
+      {/* Hero Section */}
+      <section className="relative h-[90vh] flex items-center justify-center overflow-hidden">
+        <div className="absolute inset-0 bg-nd-navy overflow-hidden">
+          <div className="absolute inset-0 bg-[url('/images/okul-binasi.jpg')] bg-cover bg-center"></div>
+          {/* Back to 85% opacity */}
+          <div className="absolute inset-0 bg-gradient-to-br from-nd-navy/[0.85] via-[#0a1b32]/[0.85] to-black/[0.85]"></div>
+        </div>
+        
+        <div className="relative z-10 container mx-auto px-4 text-center">
+          <motion.h1 
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            className="text-4xl md:text-6xl lg:text-7xl font-serif font-bold text-white mb-6 leading-tight max-w-4xl mx-auto"
+          >
+            Güçlü Bir Gelecek İçin <br />
+            <span className="text-nd-gold">Ayışığı Eğitim Kurumları</span>
+          </motion.h1>
           
-          <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6 auto-rows-auto md:auto-rows-[250px]">
-            {bentoServices.map((service, index) => (
-              <motion.div 
-                key={service.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.15 }}
-                className={`relative rounded-[2rem] p-8 overflow-hidden group hover:scale-[1.02] transition-transform duration-500 ${service.className}`}
-              >
-                {/* Background Video or Glow effect */}
-                {service.hasCameraSimulation ? (
-                  <>
-                    <CameraSimulation />
-                    <div className="absolute inset-0 bg-gray-900/40 group-hover:bg-gray-900/20 transition-colors duration-700 z-10 pointer-events-none" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/60 to-transparent z-10 pointer-events-none" />
-                  </>
-                ) : (
-                  <div className="absolute inset-0 bg-white/0 group-hover:bg-white/5 transition-colors duration-500 z-0" />
-                )}
-                
-                <div className="h-full flex flex-col justify-between relative z-20">
-                  <div className="mb-6 transform group-hover:-translate-y-2 transition-transform duration-500">
-                    {service.icon}
-                  </div>
-                  <div>
-                    <h4 className="text-2xl font-bold mb-3 tracking-tight">{service.title}</h4>
-                    <p className={`leading-relaxed text-sm lg:text-base ${service.className.includes('text-white') ? 'text-gray-300' : 'text-gray-600'}`}>
-                      {service.description}
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
+          <motion.p 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
+            className="text-lg md:text-xl text-gray-200 mb-10 max-w-2xl mx-auto font-sans"
+          >
+            Özgüveni yüksek, dünyaya entegre, akademik ve sosyal açıdan donanımlı liderler yetiştiriyoruz.
+          </motion.p>
+          
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
+            className="flex flex-col sm:flex-row gap-4 justify-center"
+          >
+            <a href="https://tokatayisigiokullari.com.tr/?p=1350" target="_blank" rel="noopener noreferrer" className="btn-gold flex items-center justify-center gap-2">
+              Bursluluk Sınavı
+              <ArrowRight size={20} />
+            </a>
+            <Link to="/hakkimizda" className="btn-secondary !bg-transparent !text-white !border-white hover:!bg-white hover:!text-nd-navy">
+              Okulumuzu Keşfedin
+            </Link>
+          </motion.div>
+        </div>
+
+        {/* Scroll Indicator */}
+        <motion.div 
+          animate={{ y: [0, 10, 0] }}
+          transition={{ repeat: Infinity, duration: 2 }}
+          className="absolute bottom-10 left-1/2 -translate-x-1/2 text-white"
+        >
+          <div className="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center p-1">
+            <div className="w-1 h-2 bg-nd-gold rounded-full"></div>
+          </div>
+        </motion.div>
+      </section>
+
+      {/* Distinction/Highlights Section */}
+      <section className="py-20 bg-nd-light">
+        <div className="container mx-auto px-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="bg-white p-8 border-t-4 border-nd-navy shadow-md hover:shadow-xl transition-shadow">
+              <Award className="text-nd-gold mb-6" size={40} />
+              <h3 className="text-2xl font-serif font-bold text-nd-navy mb-4">Akademik Mükemmellik</h3>
+              <p className="text-gray-600 font-sans leading-relaxed">
+                2025 LGS'de 500 tam puan alan Türkiye Birincilerimizle geleneğimizi sürdürüyoruz. Son 4 yılda 10 Türkiye Birincisi.
+              </p>
+            </div>
+            <div className="bg-white p-8 border-t-4 border-nd-navy shadow-md hover:shadow-xl transition-shadow">
+              <Globe className="text-nd-gold mb-6" size={40} />
+              <h3 className="text-2xl font-serif font-bold text-nd-navy mb-4">Küresel Vizyon</h3>
+              <p className="text-gray-600 font-sans leading-relaxed">
+                eTwinning projeleriyle "Zorbalığa Hayır, Oyuna Evet" ve "Love Will Save The World" gibi uluslararası işbirlikleri.
+              </p>
+            </div>
+            <div className="bg-white p-8 border-t-4 border-nd-navy shadow-md hover:shadow-xl transition-shadow">
+              <Shield className="text-nd-gold mb-6" size={40} />
+              <h3 className="text-2xl font-serif font-bold text-nd-navy mb-4">Güvenli Kampüs</h3>
+              <p className="text-gray-600 font-sans leading-relaxed">
+                e-Safety Label (Güvenli İnternet) etiketine sahip okulumuzda, öğrencilerimiz hem fiziksel hem de dijital olarak güvende.
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Modernized About CTA Section */}
-      <section className="py-24 bg-secondary-dark text-white relative overflow-hidden">
-        {/* Animated Background Mesh/Glow */}
-        <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 mix-blend-overlay" />
-        <div className="absolute -top-[20%] -right-[10%] w-[60%] h-[140%] bg-gradient-to-c from-primary/30 to-transparent blur-[120px] rounded-full pointer-events-none" />
-        
-        <div className="container mx-auto px-4 relative z-10 flex flex-col lg:flex-row items-center justify-between gap-16">
-          <div className="lg:w-1/2">
-            <div className="inline-block px-4 py-2 mb-6 rounded-full bg-white/5 border border-white/10 text-gray-300 text-sm backdrop-blur-sm">
-              Geleceği Birlikte İnşa Edelim
+      {/* Latest News (Bizden Haberler) */}
+      <section className="py-24 bg-white">
+        <div className="container mx-auto px-4">
+          <div className="flex justify-between items-end mb-12">
+            <div>
+              <h2 className="text-4xl font-serif font-bold text-nd-navy mb-4">Bizden Haberler</h2>
+              <div className="w-24 h-1 bg-nd-gold"></div>
             </div>
-            <h2 className="text-3xl md:text-4xl lg:text-6xl font-bold mb-6 md:mb-8 leading-[1.1] tracking-tight">
-              Güvenli Gelecek İçin <br className="hidden sm:block"/><span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-light to-blue-400">Asel Teknoloji</span>
-            </h2>
-            <p className="text-gray-400 text-base md:text-lg mb-8 md:mb-10 leading-relaxed max-w-xl">
-              Samsun ve çevre illerde yılların verdiği tecrübe ile kamera sistemleri, alarm sistemleri ve zayıf akım teknolojilerinde devrim yaratıyoruz. Klasik yöntemleri değil, yenilikçi ve dijital çözümleri sunuyoruz.
-            </p>
-            <div className="flex flex-wrap gap-4">
-              <button className="px-8 py-4 bg-primary hover:bg-primary-dark text-white rounded-xl font-medium transition-all duration-300 shadow-[0_0_30px_rgba(14,165,233,0.3)] hover:shadow-[0_0_50px_rgba(14,165,233,0.5)]">
-                Şirket Profili
-              </button>
+            <Link to="/projeler" className="hidden md:flex items-center gap-2 text-nd-navy font-bold hover:text-nd-blue transition-colors">
+              Tüm Haberler <ArrowRight size={20} />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+            {/* Featured News */}
+            <div className="group cursor-pointer">
+              <div className="overflow-hidden rounded-sm mb-6 h-[400px]">
+                <img 
+                  src="/images/Birinciler-4-yil-874x1024.png" 
+                  alt="LGS Başarısı" 
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 object-top"
+                />
+              </div>
+              <div className="flex items-center gap-4 text-sm font-sans font-semibold text-nd-gold uppercase tracking-wider mb-3">
+                <Calendar size={16} />
+                <span>2025 LGS GURUR TABLOMUZ</span>
+              </div>
+              <h3 className="text-3xl font-serif font-bold text-nd-navy mb-4 group-hover:text-nd-blue transition-colors">
+                Son 4 Sınavda 10 Türkiye Birincisi
+              </h3>
+              <p className="text-gray-600 font-sans leading-relaxed mb-6">
+                2025 LGS Sınavında tüm sorulara doğru cevap vererek 500 tam puan alan Türkiye Birincilerimiz ile geleneğimizi devam ettiriyoruz...
+              </p>
+            </div>
+
+            {/* Other News Items */}
+            <div className="flex flex-col justify-between">
+              <div className="group cursor-pointer flex gap-6 pb-8 border-b border-gray-200">
+                <div className="w-1/3 shrink-0 overflow-hidden rounded-sm h-32">
+                  <img src="/images/lovewillsavetheworld1-1.jpg" alt="eTwinning" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                </div>
+                <div>
+                  <h4 className="text-xl font-serif font-bold text-nd-navy mb-2 group-hover:text-nd-blue transition-colors">
+                    DÜNYA'YI SEVGİ KURTARACAK Projesi
+                  </h4>
+                  <p className="text-gray-600 font-sans text-sm line-clamp-3">
+                    İtalya, Romanya, Litvanya ve Yunanistan'dan toplam 17 öğretmenle eTwinning projemiz başladı. Amacımız akran zorbalığını önlemek.
+                  </p>
+                </div>
+              </div>
+
+              <div className="group cursor-pointer flex gap-6 py-8 border-b border-gray-200">
+                <div className="w-1/3 shrink-0 overflow-hidden rounded-sm h-32">
+                  <img src="/images/WhatsApp-Image-2024-10-12-at-22.37.02.jpeg" alt="Zorbalığa Hayır" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                </div>
+                <div>
+                  <h4 className="text-xl font-serif font-bold text-nd-navy mb-2 group-hover:text-nd-blue transition-colors">
+                    Zorbalığa Hayır Oyuna Evet
+                  </h4>
+                  <p className="text-gray-600 font-sans text-sm line-clamp-3">
+                    Projesiyle altı ülkeden 29 Öğretmen ve öğrenci bir araya geldi. Öğretmenlerimize başarılar diliyoruz.
+                  </p>
+                </div>
+              </div>
+
+              <div className="group cursor-pointer flex gap-6 pt-8">
+                <div className="w-1/3 shrink-0 overflow-hidden rounded-sm h-32">
+                  <img src="/images/Forma11-722x1024.jpeg" alt="Okul Formaları" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 object-top" />
+                </div>
+                <div>
+                  <h4 className="text-xl font-serif font-bold text-nd-navy mb-2 group-hover:text-nd-blue transition-colors">
+                    2025-2026 Eğitim Öğretim Yılı Okul Formalarımız
+                  </h4>
+                  <p className="text-gray-600 font-sans text-sm line-clamp-3">
+                    Yeni eğitim dönemi için tasarlanan modern ve rahat okul formalarımız velilerimizin beğenisine sunuldu.
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
           
-          <div className="lg:w-5/12 w-full mt-8 lg:mt-0">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <motion.div 
-                whileHover={{ scale: 1.05 }}
-                className="bg-white/5 backdrop-blur-xl border border-white/10 p-8 rounded-3xl"
-              >
-                <div className="text-5xl font-extrabold text-primary-light mb-3 tracking-tighter">10+</div>
-                <div className="text-gray-400 font-medium">Yıllık Zirve Tecrübesi</div>
-              </motion.div>
-              <motion.div 
-                whileHover={{ scale: 1.05 }}
-                className="bg-white/5 backdrop-blur-xl border border-white/10 p-8 rounded-3xl mt-8"
-              >
-                <div className="text-5xl font-extrabold text-primary-light mb-3 tracking-tighter">500+</div>
-                <div className="text-gray-400 font-medium">Başarılı Kurumsal Proje</div>
-              </motion.div>
-              <motion.div 
-                whileHover={{ scale: 1.05 }}
-                className="bg-white/5 backdrop-blur-xl border border-white/10 p-8 rounded-3xl"
-              >
-                <div className="text-5xl font-extrabold text-primary-light mb-3 tracking-tighter">%100</div>
-                <div className="text-gray-400 font-medium">Müşteri Memnuniyeti</div>
-              </motion.div>
-              <motion.div 
-                whileHover={{ scale: 1.05 }}
-                className="bg-white/5 backdrop-blur-xl border border-white/10 p-8 rounded-3xl mt-8"
-              >
-                <div className="text-5xl font-extrabold text-primary-light mb-3 tracking-tighter">7/24</div>
-                <div className="text-gray-400 font-medium">Aktif Saha Desteği</div>
-              </motion.div>
-            </div>
+          <div className="mt-8 md:hidden">
+            <Link to="/projeler" className="btn-secondary w-full flex justify-center items-center gap-2">
+              Tüm Haberler <ArrowRight size={20} />
+            </Link>
           </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-24 bg-nd-navy relative overflow-hidden">
+        <div className="absolute inset-0 bg-[url('/images/bursluluk-819x1024.jpeg')] bg-cover bg-center mix-blend-overlay opacity-20"></div>
+        <div className="container mx-auto px-4 relative z-10 text-center">
+          <h2 className="text-4xl md:text-5xl font-serif font-bold text-white mb-6">
+            Geleceğin Liderleri Arasına Katılın
+          </h2>
+          <p className="text-xl text-gray-300 mb-10 max-w-2xl mx-auto font-sans">
+            Ayışığı Okulları ailesine katılmak ve size özel burs imkanlarından faydalanmak için hemen başvurun.
+          </p>
+          <a href="https://tokatayisigiokullari.com.tr/?p=1350" target="_blank" rel="noopener noreferrer" className="btn-gold inline-flex items-center gap-2 text-lg px-8 py-4">
+            Bursluluk Sınavı Başvurusu
+            <ArrowRight size={20} />
+          </a>
         </div>
       </section>
     </div>

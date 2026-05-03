@@ -6,19 +6,17 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: {
-          DEFAULT: '#0EA5E9',
-          dark: '#0284C7',
-          light: '#38BDF8'
-        },
-        secondary: {
-          DEFAULT: '#0F172A',
-          dark: '#020617',
-          light: '#1E293B'
+        nd: {
+          navy: '#0c2340',
+          blue: '#143865',
+          gold: '#c99700',
+          metallic: '#ae9142',
+          light: '#e1e8f2',
         }
       },
       fontFamily: {
         sans: ['Inter', 'sans-serif'],
+        serif: ['"Playfair Display"', 'serif'],
       }
     },
   },

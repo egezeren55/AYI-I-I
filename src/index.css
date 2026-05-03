@@ -7,34 +7,31 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply font-sans antialiased text-secondary-dark bg-gray-50;
+    @apply font-sans antialiased text-gray-800 bg-white;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif text-nd-navy;
   }
 }
 
 @layer components {
   .btn-primary {
-    @apply px-6 py-3 bg-primary text-white rounded-lg font-medium tracking-wide transition-all duration-300 hover:bg-primary-dark hover:shadow-lg focus:ring-4 focus:ring-primary-light active:scale-95;
+    @apply px-6 py-3 bg-nd-navy text-white rounded font-serif tracking-wide transition-all duration-300 hover:bg-nd-blue hover:shadow-lg focus:ring-4 focus:ring-nd-light active:scale-95 border-2 border-transparent;
   }
   .btn-secondary {
-    @apply px-6 py-3 bg-white text-secondary-dark border border-gray-200 rounded-lg font-medium tracking-wide transition-all duration-300 hover:bg-gray-50 hover:shadow-md focus:ring-4 focus:ring-gray-100 active:scale-95;
+    @apply px-6 py-3 bg-white text-nd-navy border-2 border-nd-navy rounded font-serif tracking-wide transition-all duration-300 hover:bg-nd-navy hover:text-white hover:shadow-md focus:ring-4 focus:ring-nd-light active:scale-95;
+  }
+  .btn-gold {
+    @apply px-6 py-3 bg-nd-gold text-nd-navy rounded font-serif font-bold tracking-wide transition-all duration-300 hover:bg-nd-metallic hover:shadow-lg focus:ring-4 focus:ring-yellow-200 active:scale-95;
   }
 }
 
 .glass-nav {
-  @apply bg-white/80 backdrop-blur-md border-b border-gray-100/50 shadow-sm transition-all duration-300;
+  @apply bg-nd-navy/95 backdrop-blur-md border-b border-nd-gold shadow-sm transition-all duration-300;
 }
 
 @layer utilities {
-  .animate-marquee {
-    animation: marquee 25s linear infinite;
-  }
-  
-  @keyframes marquee {
-    0% { transform: translateX(0%); }
-    100% { transform: translateX(-50%); }
-  }
-
-  .text-glow {
-    text-shadow: 0 0 20px rgba(14, 165, 233, 0.4);
+  .text-shadow-md {
+    text-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
   }
 }
